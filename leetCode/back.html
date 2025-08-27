@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const goodsType = "鞋子";
+      const specList = [
+        ["运动鞋", "休闲鞋"],
+        ["36码", "45码"],
+        ["红色", "蓝色"],
+        ["高帮", "低帮"],
+      ];
+      function backTrace(specList) {
+        const res = [];
+        const back = (list, index) => {
+        //   if (index >= list.length) {
+        //     return;
+        //   }
+        //   console.log(res)
+          if (index >= list.length || res.length === specList.length) {
+            let str = res.join("-");
+            console.log(str);
+            return;
+          }
+          if (Array.isArray(list[index])) {
+            
+            for (let i = 0; i < list[index].length; i++) {
+              res.push(list[index][i]);
+              back(list, index + 1);
+              res.pop();
+            }
+          } else {
+            res.push(list[index]);
+          back(list, index + 1);
+          // console.log(res);
+          res.pop();
+          }
+        };
+        back(specList, 0);
+        // console.log(res)
+      }
+      backTrace(specList);
+    </script>
+  </body>
+</html>

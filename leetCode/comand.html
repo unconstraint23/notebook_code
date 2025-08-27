@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>
+        按钮
+    </button>
+    <script>
+        let MacroCommand = function() {
+            return {
+                execute() {
+                    this.commandList.forEach(element => {
+                       
+                        if(typeof element === "function") {
+                            element()
+                        } else {
+                            element.execute()
+                        }
+                        
+                    });
+                },
+                commandList: [],
+                add(command) {
+                    this.commandList.push(command)
+                }
+            }
+
+        }
+        let openTheDoor = {
+           execute() {
+            console.log("开门")
+           } 
+        }
+        let openTheQQ = {
+            execute() {
+               console.log("打开QQ") 
+            }
+            
+        }
+        let openWechat =  {
+            execute() {
+                console.log("打开微信")
+            }
+            
+        }
+        let closeTheDoor = function() {
+            console.log("关门")
+        }
+        let closeQQ = function() {
+            console.log("关闭qq")
+        }
+        let closeWechat = function() {
+            console.log("关闭微信")
+        }
+        let openCommand = MacroCommand()
+        openCommand.add(openTheDoor)
+        openCommand.add(openTheQQ)
+        openCommand.add(openWechat)
+        let closeCommand = MacroCommand()
+        closeCommand.add(closeTheDoor)
+        closeCommand.add(closeQQ)
+        closeCommand.add(closeWechat)
+        let AllCommand = MacroCommand()
+        AllCommand.add(openCommand)
+        AllCommand.add(closeCommand)
+        document.querySelector("button").onclick = function() {
+            AllCommand.execute()
+        }
+    </script>
+</body>
+</html>
