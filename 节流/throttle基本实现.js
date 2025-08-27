@@ -1,0 +1,12 @@
+function throttle(fn, interval, options) {
+    let lastTime = 0
+    const _throttle = function(...args) {
+        let nowTime = Date.now()
+        let remainTime = interval - (nowTime - lastTime)
+        if(remainTime <= 0) {
+            fn.apply(this,args)
+            lastTime = nowTime
+        }
+    }
+    return _throttle
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+//     function foo() {
+//     var a = 1
+//     function b() {
+//         a = 10 
+//         // console.log(a)
+//         c = 10
+//         return function a() {}
+        
+//     }
+//     b()
+//     console.log('foo',a)
+// }
+// foo()
+// console.log("window",window.a,window.c)
+//  let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#"
+//  let birthsday = [{"name":"张三"},{name : "詹天佑"},{name : "安安"}]
+//  let birthsdayObj = {}
+//  for (let j = 0; j < str.length; j++) {
+//     let char = str.substr(j,1)
+//     for (let i = 0; i < birthsday.length; i++) {
+//         let name = birthsday[i].name
+//         // 这里是获取str里边的首字母的
+//         let py = pinyin.getFirstLetter(name.substr(0,1).toUpperCase()).substr(0,1) 
+//         if(str.indexOf(py) == -1) {
+//             py = "#"
+//         }   
+//         if(char == py) {
+//             if(!py in birthsdayObj) {
+//                 birthsdayObj[py] = []
+//             }
+//             birthsdayObj[py][birthsdayObj[py].length] = birthsday[i]
+//         }
+//     }
+//  }  
+//  console.info(birthsdayObj)
+//  birthsdayObj = {
+//     A: [],
+//     B: [],
+//     c:[]
+//  }
+
+
+Function.prototype.before = function(beforefn) {
+    let _self = this
+  
+    return function() {
+        console.log(this)
+        beforefn.apply(this, arguments)
+        return _self.apply(this, arguments)
+    }
+}
+
+Function.prototype.after = function(afterfn) {
+    let _self = this
+    
+    return function() {
+        console.log(this)
+        let ret = _self.apply(this, arguments)
+        afterfn.apply(this, arguments)
+        return ret
+    }
+}
+
+let func = function() {
+    console.log(2)
+}
+
+func = func.before(function() {
+    console.log(1)
+}).after(function() {
+    console.log(3)
+})
+func()
+</script>
+<!-- <script src="./寄生式继承.js"></script> -->
+</html>
+
